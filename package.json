@@ -42,5 +42,12 @@
       "optional": true
     }
   },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "llm-provider",
+    "openai-compatible"
+  ],
   "license": "MIT"
 }
