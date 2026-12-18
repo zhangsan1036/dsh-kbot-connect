@@ -28,6 +28,17 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "catalog": {
+      "category": "provider",
+      "summary": {
+        "en": "Use Kbot as a DSH LLM provider, with a loopback OpenAI-compatible endpoint.",
+        "zh": "把 Kbot 接成 DSH 的 LLM 提供商，同时在本地开一个 OpenAI 兼容端点。"
+      },
+      "capabilities": [
+        "llm",
+        "webserver"
+      ]
     }
   },
   "peerDependencies": {
