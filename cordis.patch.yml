@@ -1,0 +1,18 @@
+# dsh-kbot-connect bundle patch.
+# One insert row: the loader row specifier must equal package.json "name"
+# (dsh-client-modules resolves the row by package name), so `name` here is
+# dsh-kbot-connect and not an alias.
+- insert:
+    - id: llm-kbot
+      name: dsh-kbot-connect
+      config:
+        enabled: true
+        debugPort: 9333
+        extraPorts: []
+        systemPrompt: ''
+        thinking: false
+        autoLaunch: false
+        shimEnabled: true
+        shimPort: 9340
+        shimHost: 127.0.0.1
+        shimApiKey: 'auto'

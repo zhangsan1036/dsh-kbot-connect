@@ -1,0 +1,46 @@
+{
+  "name": "dsh-kbot-connect",
+  "version": "0.2.0",
+  "description": "Expose Kbot as a loopback OpenAI-compatible endpoint and register it with the harness as an LLM provider",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cdp": "./lib/cdp.js",
+    "./kbot": "./lib/kbot.js",
+    "./provider": "./lib/provider.js",
+    "./shim": "./lib/shim.js",
+    "./kbot-launch": "./lib/kbot-launch.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "kbot-relay": "scripts/relay.mjs"
+  },
+  "files": [
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.5 <0.3.0",
+    "@deepseek-ai/schemastery": "^3.18.4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-llm": {
+      "optional": false
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "license": "MIT"
+}
