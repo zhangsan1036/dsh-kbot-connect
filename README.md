@@ -24,6 +24,20 @@ Kbot 的对话**不走 HTTP**：它走页面里的 `chrome.quarkAiChatPrivate.se
 两条入口共用同一条运输层：DSH 里的 `KbotAdapter` 就是个 HTTP 客户端，和你在命令行敲 `curl`
 走的是同一段代码。所以外部调通 = DSH 里一定通。
 
+## 安装
+
+### 从插件商店装
+
+本仓库已带 `dsh-plugin` / `deepseek-harness` 话题与包关键词，商店的每日构建会自动收录；在 DSH 的插件商店搜 `dsh-kbot-connect` 即可。
+
+### 从 GitHub 直接装（商店索引还没刷新时）
+
+```powershell
+dsh plugin --profile web add github:zhangsan1036/dsh-kbot-connect
+```
+
+装完重启 DSH。装之前要满足前面说的两个条件：浏览器能被 CDP 连上；默认 `autoLaunch: false`，要么自己先开调试端口，要么在 profile 里把 `autoLaunch` 改成 `true`。
+
 ## 用之前：浏览器需要能被 CDP 连上
 
 Kbot 的对话通道挂在一个真实页面里，所以插件必须能连上那个页面。普通双击启动的客户端**不带** `--remote-debugging-port`。
