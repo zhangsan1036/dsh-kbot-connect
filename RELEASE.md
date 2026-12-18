@@ -36,7 +36,7 @@ DSH 里的第三方插件商店（dsh-plugin-shop）不实时扫 GitHub，它每
 dsh plugin --profile web add github:zhangsan1036/dsh-kbot-connect
 ```
 
-装完重启 DSH。默认 `autoLaunch: false`：插件只连已经开了调试端口的浏览器窗口，不会自己拉起或重启窗口、也不弹额外窗口；需要自动拉起就在 profile 里把 `autoLaunch` 改成 `true`（会强关已有窗口，未保存状态会丢）。
+装完重启 DSH。默认 `autoLaunch: true`：浏览器没带调试端口时，插件会带着端口重启它（沿用登录态，但会强关已有窗口，未保存状态会丢）；想让它只连不重启，就在 profile 里把 `autoLaunch` 设为 `false`。
 
 ## 许可与致谢
 

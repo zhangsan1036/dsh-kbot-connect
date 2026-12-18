@@ -11,7 +11,7 @@
         extraPorts: []
         systemPrompt: ''
         thinking: false
-        autoLaunch: false
+        autoLaunch: true
         shimEnabled: true
         shimPort: 9340
         shimHost: 127.0.0.1

@@ -36,7 +36,7 @@ Kbot 的对话**不走 HTTP**：它走页面里的 `chrome.quarkAiChatPrivate.se
 dsh plugin --profile web add github:zhangsan1036/dsh-kbot-connect
 ```
 
-装完重启 DSH。装之前要满足前面说的两个条件：浏览器能被 CDP 连上；默认 `autoLaunch: false`，要么自己先开调试端口，要么在 profile 里把 `autoLaunch` 改成 `true`。
+装完重启 DSH。默认 `autoLaunch: true`：浏览器没开调试端口时，插件会带着端口重启它（沿用登录态，但会强关已有窗口）；想让它只连不重启，把 `autoLaunch` 设为 `false` 并自己开调试端口。
 
 ## 用之前：浏览器需要能被 CDP 连上
 
@@ -142,7 +142,7 @@ HTTP 端点里 `model` 字段写 id 或上游名都认，认不出来就落 `kbo
     extraPorts: []       # 备用端口，按顺序试
     systemPrompt: ''     # 每轮追加在用户消息前的系统提示
     thinking: false      # 请求 Kbot 输出思考过程
-    autoLaunch: false    # 连不上时自动带着端口重启客户端（会强关已有窗口）
+    autoLaunch: true     # 连不上时自动带着端口重启客户端（会强关已有窗口）
     shimEnabled: true    # 对外开 loopback OpenAI 兼容端点
     shimPort: 9340       # 起始端口，占了会自动 +1
     shimHost: 127.0.0.1
